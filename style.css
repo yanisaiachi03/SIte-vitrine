@@ -1,4 +1,4 @@
-/* Variables pour changer les couleurs facilement */
+﻿/* Variables pour changer les couleurs facilement */
 :root {
     --primary: #4A90E2; /* Bleu rassurant */
     --secondary: #F9F7F2; /* Beige doux */
@@ -6,34 +6,35 @@
     --white: #ffffff;
 }
 
+/* Global */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: var(--text);
     margin: 0;
     background-color: var(--white);
+    color: var(--text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
 }
 
-/* Header & Nav */
+/* Header & Navigation */
 header {
-    padding: 1rem 5%;
     background: var(--white);
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 1rem 5%;
     position: sticky;
     top: 0;
     z-index: 100;
 }
 
 nav {
+    align-items: center;
     display: flex;
     justify-content: space-between;
-    align-items: center;
 }
 
 .logo {
-    font-weight: bold;
-    font-size: 1.5rem;
     color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: bold;
 }
 
 .logo span {
@@ -42,17 +43,17 @@ nav {
 
 nav ul {
     display: flex;
-    list-style: none;
     gap: 20px;
+    list-style: none;
 }
 
 nav a {
-    text-decoration: none;
     color: var(--text);
     font-weight: 500;
+    text-decoration: none;
 }
 
-/* Hero Section */
+/* Hero section */
 .hero {
     background-color: var(--secondary);
     padding: 80px 5%;
@@ -60,19 +61,19 @@ nav a {
 }
 
 .hero h1 {
-    font-size: 2.5rem;
     color: #2C3E50;
-    max-width: 800px;
+    font-size: 2.5rem;
     margin: 0 auto 20px;
+    max-width: 800px;
 }
 
 .btn-primary {
     background: var(--primary);
-    color: white;
-    padding: 15px 30px;
     border-radius: 30px;
-    text-decoration: none;
+    color: white;
     display: inline-block;
+    padding: 15px 30px;
+    text-decoration: none;
     transition: 0.3s;
 }
 
@@ -80,7 +81,7 @@ nav a {
     transform: scale(1.05);
 }
 
-/* Grid Services */
+/* Services grid */
 .services {
     padding: 60px 5%;
     text-align: center;
@@ -88,43 +89,44 @@ nav a {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     margin-top: 40px;
 }
 
 article {
-    padding: 30px;
-    border-radius: 15px;
     background: var(--secondary);
     border: 1px solid #eee;
+    border-radius: 15px;
+    padding: 30px;
 }
 
-/* Style Table Tarifs */
+/* Tarifs table */
 .tarifs {
-    padding: 60px 5%;
     background: #fff;
+    padding: 60px 5%;
     text-align: center;
 }
 
 .table-container {
-    overflow-x: auto;
     margin-top: 30px;
+    overflow-x: auto;
 }
 
 table {
-    width: 100%;
-    max-width: 800px;
-    margin: 0 auto;
-    border-collapse: collapse;
     background: var(--secondary);
+    border-collapse: collapse;
     border-radius: 10px;
+    margin: 0 auto;
+    max-width: 800px;
     overflow: hidden;
+    width: 100%;
 }
 
-th, td {
-    padding: 20px;
+th,
+td {
     border-bottom: 1px solid #ddd;
+    padding: 20px;
 }
 
 th {
@@ -133,24 +135,24 @@ th {
 }
 
 .highlight {
-    font-weight: bold;
     color: var(--primary);
     font-size: 1.2rem;
+    font-weight: bold;
 }
 
-/* Style Formulaire */
+/* Contact form */
 .contact-form {
-    padding: 60px 5%;
     background: var(--secondary);
+    padding: 60px 5%;
 }
 
 form {
-    max-width: 600px;
-    margin: 0 auto;
     background: white;
-    padding: 40px;
     border-radius: 15px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    margin: 0 auto;
+    max-width: 600px;
+    padding: 40px;
 }
 
 .form-group {
@@ -160,25 +162,28 @@ form {
 
 label {
     display: block;
-    margin-bottom: 8px;
     font-weight: 600;
+    margin-bottom: 8px;
 }
 
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
+input,
+select,
+textarea {
     border: 1px solid #ccc;
     border-radius: 8px;
-    box-sizing: border-box; /* Très important pour le responsive */
+    box-sizing: border-box;
+    padding: 12px;
+    width: 100%;
 }
 
+/* Multi-step form */
 .multi-step-form {
-    max-width: 600px;
-    margin: 50px auto;
     background: #fff;
-    padding: 30px;
     border-radius: 20px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    margin: 50px auto;
+    max-width: 600px;
+    padding: 30px;
     text-align: center;
 }
 
@@ -187,8 +192,8 @@ input, select, textarea {
 }
 
 .step.active {
-    display: block;
     animation: fadeIn 0.5s;
+    display: block;
 }
 
 .options-grid {
@@ -199,32 +204,34 @@ input, select, textarea {
 }
 
 .opt-btn {
-    padding: 20px;
-    border: 2px solid #eee;
     background: white;
-    border-radius: 12px;
+    border: 2px solid #eee;
+    border-radius: 10px;
     cursor: pointer;
-    font-size: 1.1rem;
-    transition: 0.3s;
+    font-size: 1rem;
+    padding: 15px;
+    transition: all 0.2s ease;
+    width: 100%;
 }
 
 .opt-btn:hover {
+    background-color: #e7f3ff;
     border-color: var(--primary);
-    background-color: #f0f7ff;
+    transform: translateY(-2px);
 }
 
 .progress-bar {
-    height: 8px;
     background: #eee;
     border-radius: 10px;
+    height: 8px;
     margin-bottom: 30px;
 }
 
 .progress {
-    height: 100%;
     background: var(--primary);
-    width: 33%; /* Évolue selon l'étape */
+    height: 100%;
     transition: 0.3s;
+    width: 33%; /* Évolue selon l'étape */
 }
 
 @keyframes fadeIn {
@@ -238,29 +245,57 @@ input, select, textarea {
     }
 }
 
+/* Textarea */
 textarea {
     height: 120px;
 }
 
+/* Final contact section */
+.final-contact {
+    background-color: var(--secondary);
+    border-top: 1px solid #eee;
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.contact-container {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin: 0 auto;
+    max-width: 800px;
+    padding: 40px;
+}
+
+.phone-block {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.img-numero-vert {
+    height: auto;
+    margin-bottom: 10px;
+    max-width: 200px;
+}
+
+.phone-number {
+    color: #27ae60; /* Vert "Numéro Vert" */
+    font-size: 2rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.phone-number:hover {
+    color: var(--primary);
+    transform: scale(1.05);
+}
+
 .mention {
-    font-size: 0.8rem;
     color: #777;
+    font-size: 0.8rem;
     margin-top: 15px;
 }
-.opt-btn {
-    cursor: pointer; /* Transforme la flèche en main au survol */
-    transition: all 0.2s ease;
-    border: 2px solid #eee;
-    padding: 15px;
-    border-radius: 10px;
-    background: white;
-    font-size: 1rem;
-    width: 100%;
-}
-
-.opt-btn:hover {
-    background-color: #e7f3ff;
-    border-color: var(--primary);
-    transform: translateY(-2px); /* Petit effet de levier */
-}
-
