@@ -57,30 +57,33 @@
                 <div class="progress" id="progress"></div>
             </div>
 
-            <form id="appointmentForm">
+            <form id="appointmentForm" action="concact.php" method="POST">
+                <input type="hidden" name="besoin" id="besoinField" value="">
+                <input type="hidden" name="timing" id="timingField" value="">
+
                 <div class="step active" data-step="1">
                     <h3>Quel est le besoin principal ?</h3>
                     <div class="options-grid">
-                        <button type="button" class="opt-btn" onclick="nextStep(2)">Aide à l'autonomie</button>
-                        <button type="button" class="opt-btn" onclick="nextStep(2)">Compagnie / Sorties</button>
-                        <button type="button" class="opt-btn" onclick="nextStep(2)">Aide aux repas</button>
+                        <button type="button" class="opt-btn" onclick="selectBesoin('Aide à l\'autonomie')">Aide à l'autonomie</button>
+                        <button type="button" class="opt-btn" onclick="selectBesoin('Compagnie / Sorties')">Compagnie / Sorties</button>
+                        <button type="button" class="opt-btn" onclick="selectBesoin('Aide aux repas')">Aide aux repas</button>
                     </div>
                 </div>
 
                 <div class="step" data-step="2">
                     <h3>Pour quand souhaitez-vous commencer ?</h3>
                     <div class="options-grid">
-                        <button type="button" class="opt-btn" onclick="nextStep(3)">Dès que possible</button>
-                        <button type="button" class="opt-btn" onclick="nextStep(3)">Dans le mois</button>
-                        <button type="button" class="opt-btn" onclick="nextStep(3)">Anticipation</button>
+                        <button type="button" class="opt-btn" onclick="selectTiming('Dès que possible')">Dès que possible</button>
+                        <button type="button" class="opt-btn" onclick="selectTiming('Dans le mois')">Dans le mois</button>
+                        <button type="button" class="opt-btn" onclick="selectTiming('Anticipation')">Anticipation</button>
                     </div>
                     <button type="button" class="btn-back" onclick="prevStep(1)">Retour</button>
                 </div>
 
                 <div class="step" data-step="3">
                     <h3>Vos coordonnées</h3>
-                    <input type="text" placeholder="Nom et Prénom" required>
-                    <input type="tel" placeholder="Téléphone" required>
+                    <input type="text" name="nom" placeholder="Nom et Prénom" required>
+                    <input type="tel" name="tel" placeholder="Téléphone" required>
                     <button type="submit" class="btn-finish">Recevoir mon devis gratuit</button>
                     <button type="button" class="btn-back" onclick="prevStep(2)">Retour</button>
                 </div>
@@ -155,6 +158,16 @@
             const progress = document.getElementById('progress');
             const percentage = (stepNumber / 3) * 100;
             progress.style.width = percentage + '%';
+        }
+
+        function selectBesoin(value) {
+            document.getElementById('besoinField').value = value;
+            nextStep(2);
+        }
+
+        function selectTiming(value) {
+            document.getElementById('timingField').value = value;
+            nextStep(3);
         }
 
         document.addEventListener('DOMContentLoaded', function() {
