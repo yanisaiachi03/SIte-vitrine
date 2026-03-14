@@ -1,12 +1,17 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NOM DE L'ENTREPRISE | Auxiliaire de Vie Indépendante à Lyon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <!-- HEADER -->
     <header>
         <nav>
             <div class="logo">Nom <span>Entreprise</span></div>
@@ -15,171 +20,207 @@
                 <li><a href="#tarifs">Tarifs</a></li>
                 <li><a href="#contact" class="btn-contact">Me contacter</a></li>
             </ul>
+            <button class="menu-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
         </nav>
     </header>
 
     <main>
+
+        <!-- HERO -->
         <section class="hero">
-            <div class="hero-overlay"></div> <div class="hero-content">
-                <h1>Vieillir sereinement à domicile, entouré de bienveillance.</h1>
-                <p>Auxiliaire de vie indépendante diplômée d'État, j'accompagne vos proches à Lyon et sa périphérie.</p>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p class="hero-eyebrow">Auxiliaire de vie diplômée d'État · Lyon & périphérie</p>
+                <h1>Vieillir sereinement<br><em>à domicile</em>,<br>entouré de bienveillance.</h1>
                 <div class="cta-group">
                     <a href="#contact" class="btn-primary">Prendre rendez-vous</a>
-                    <span class="badge">-50% de crédit d'impôt</span>
+                    <span class="badge">−50% crédit d'impôt</span>
                 </div>
             </div>
+            <div class="hero-scroll-hint">↓</div>
         </section>
 
-        <!-- Services -->
-  <section id="services" class="services">
-            <h2>Mes services sur-mesure</h2>
+        <!-- SERVICES -->
+        <section id="services" class="services">
+            <div class="section-header">
+                <span class="section-label">Ce que je propose</span>
+                <h2>Des services pensés pour chaque situation</h2>
+            </div>
             <div class="grid">
                 <article>
-                    <img src="assets/icon-autonomie.png" alt="Icône Maintien de l'autonomie" class="service-icon">
+                    <div class="service-number">01</div>
                     <h3>Aide à l'autonomie</h3>
                     <p>Aide au lever, au coucher et à la toilette en respectant le rythme de chacun.</p>
                 </article>
                 <article>
-                    <img src="assets/icon-social.png" alt="Icône Lien social" class="service-icon">
-                    <h3>Présence & Lien social</h3>
+                    <div class="service-number">02</div>
+                    <h3>Présence &amp; Lien social</h3>
                     <p>Jeux de mémoire, promenades et accompagnement aux rendez-vous extérieurs.</p>
                 </article>
                 <article>
-                    <img src="assets/icon-repas.png" alt="Icône Aide aux repas" class="service-icon">
+                    <div class="service-number">03</div>
                     <h3>Aide aux repas</h3>
                     <p>Préparation de repas équilibrés et adaptés aux régimes spécifiques.</p>
                 </article>
                 <article>
-                    <img src="assets/icon-bienveillance.png" alt="Icône Accompagnement bienveillant" class="service-icon">
+                    <div class="service-number">04</div>
                     <h3>Accompagnement</h3>
                     <p>Une présence rassurante pour sécuriser le quotidien et apaiser les familles.</p>
                 </article>
             </div>
         </section>
 
-        <!-- Multi-step contact form -->
-        <section id="contact" class="multi-step-form">
-            <h2>Personnalisez votre accompagnement</h2>
-            <div class="progress-bar">
-                <div class="progress" id="progress"></div>
+        <!-- FORMULAIRE MULTI-ÉTAPES -->
+        <section id="contact" class="contact-section">
+            <div class="contact-inner">
+                <div class="section-header light">
+                    <span class="section-label">Demande de devis</span>
+                    <h2>Personnalisez votre accompagnement</h2>
+                </div>
+
+                <div class="form-wrapper">
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                        <div class="progress-steps">
+                            <span class="pstep active" data-for="1">Besoin</span>
+                            <span class="pstep" data-for="2">Timing</span>
+                            <span class="pstep" data-for="3">Contact</span>
+                        </div>
+                    </div>
+
+                    <form id="appointmentForm" action="contact.php" method="POST">
+                        <input type="hidden" name="besoin" id="besoinField" value="">
+                        <input type="hidden" name="timing" id="timingField" value="">
+
+                        <div class="step active" data-step="1">
+                            <h3>Quel est le besoin principal ?</h3>
+                            <div class="options-grid">
+                                <button type="button" class="opt-btn" onclick="selectBesoin('Aide à l\'autonomie')">
+                                    <span class="opt-icon">🤝</span> Aide à l'autonomie
+                                </button>
+                                <button type="button" class="opt-btn" onclick="selectBesoin('Compagnie / Sorties')">
+                                    <span class="opt-icon">🌿</span> Compagnie / Sorties
+                                </button>
+                                <button type="button" class="opt-btn" onclick="selectBesoin('Aide aux repas')">
+                                    <span class="opt-icon">🍽️</span> Aide aux repas
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="step" data-step="2">
+                            <h3>Pour quand souhaitez-vous commencer ?</h3>
+                            <div class="options-grid">
+                                <button type="button" class="opt-btn" onclick="selectTiming('Dès que possible')">
+                                    <span class="opt-icon">⚡</span> Dès que possible
+                                </button>
+                                <button type="button" class="opt-btn" onclick="selectTiming('Dans le mois')">
+                                    <span class="opt-icon">📅</span> Dans le mois
+                                </button>
+                                <button type="button" class="opt-btn" onclick="selectTiming('Anticipation')">
+                                    <span class="opt-icon">🔭</span> Anticipation
+                                </button>
+                            </div>
+                            <button type="button" class="btn-back" onclick="prevStep(1)">← Retour</button>
+                        </div>
+
+                        <div class="step" data-step="3">
+                            <h3>Vos coordonnées</h3>
+                            <div class="input-group">
+                                <input type="text" name="nom" placeholder="Nom et Prénom" required>
+                                <input type="tel" name="tel" placeholder="Téléphone" required>
+                            </div>
+                            <button type="submit" class="btn-submit">Recevoir mon devis gratuit →</button>
+                            <button type="button" class="btn-back" onclick="prevStep(2)">← Retour</button>
+                        </div>
+                    </form>
+                </div>
             </div>
-
-            <form id="appointmentForm" action="concact.php" method="POST">
-                <input type="hidden" name="besoin" id="besoinField" value="">
-                <input type="hidden" name="timing" id="timingField" value="">
-
-                <div class="step active" data-step="1">
-                    <h3>Quel est le besoin principal ?</h3>
-                    <div class="options-grid">
-                        <button type="button" class="opt-btn" onclick="selectBesoin('Aide à l\'autonomie')">Aide à l'autonomie</button>
-                        <button type="button" class="opt-btn" onclick="selectBesoin('Compagnie / Sorties')">Compagnie / Sorties</button>
-                        <button type="button" class="opt-btn" onclick="selectBesoin('Aide aux repas')">Aide aux repas</button>
-                    </div>
-                </div>
-
-                <div class="step" data-step="2">
-                    <h3>Pour quand souhaitez-vous commencer ?</h3>
-                    <div class="options-grid">
-                        <button type="button" class="opt-btn" onclick="selectTiming('Dès que possible')">Dès que possible</button>
-                        <button type="button" class="opt-btn" onclick="selectTiming('Dans le mois')">Dans le mois</button>
-                        <button type="button" class="opt-btn" onclick="selectTiming('Anticipation')">Anticipation</button>
-                    </div>
-                    <button type="button" class="btn-back" onclick="prevStep(1)">Retour</button>
-                </div>
-
-                <div class="step" data-step="3">
-                    <h3>Vos coordonnées</h3>
-                    <input type="text" name="nom" placeholder="Nom et Prénom" required>
-                    <input type="tel" name="tel" placeholder="Téléphone" required>
-                    <button type="submit" class="btn-finish">Recevoir mon devis gratuit</button>
-                    <button type="button" class="btn-back" onclick="prevStep(2)">Retour</button>
-                </div>
-            </form>
         </section>
 
-        <!-- Tarifs -->
+        <!-- TARIFS -->
         <section id="tarifs" class="tarifs">
-            <h2>Tarifs &amp; Aides Financières</h2>
-            <p class="subtitle">Agrément Services à la Personne : bénéficiez de 50% de crédit d'impôt immédiat.</p>
-
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Prestation</th>
-                            <th>Tarif Horaire Brut</th>
-                            <th>Après Crédit d'Impôt*</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Accompagnement Semaine</td>
-                            <td>28 € / h</td>
-                            <td class="highlight">14 € / h</td>
-                        </tr>
-                        <tr>
-                            <td>Accompagnement Dimanche/Férié</td>
-                            <td>35 € / h</td>
-                            <td class="highlight">17,50 € / h</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="section-header">
+                <span class="section-label">Transparence tarifaire</span>
+                <h2>Tarifs &amp; Aides Financières</h2>
+                <p class="section-subtitle">Agrément Services à la Personne : bénéficiez de 50% de crédit d'impôt immédiat.</p>
             </div>
+
+            <div class="tarifs-grid">
+                <div class="tarif-card">
+                    <p class="tarif-label">Semaine</p>
+                    <p class="tarif-price-full">28 € <span>/h</span></p>
+                    <div class="tarif-divider"></div>
+                    <p class="tarif-after-label">Après crédit d'impôt</p>
+                    <p class="tarif-price-net">14 € <span>/h</span></p>
+                </div>
+                <div class="tarif-card">
+                    <p class="tarif-label">Dimanche &amp; Jours fériés</p>
+                    <p class="tarif-price-full">35 € <span>/h</span></p>
+                    <div class="tarif-divider"></div>
+                    <p class="tarif-after-label">Après crédit d'impôt</p>
+                    <p class="tarif-price-net">17,50 € <span>/h</span></p>
+                </div>
+            </div>
+
             <p class="mention">*Sous réserve de plafonds annuels et selon la législation fiscale en vigueur.</p>
         </section>
 
-        <!-- Final contact info -->
+        <!-- CONTACT FINAL -->
         <section class="final-contact">
-            <div class="contact-container">
-                <div class="contact-info">
-                    <h2>Besoin d'une assistance immédiate ?</h2>
-                    <p>Je suis à votre écoute pour toute question sur l'accompagnement à domicile.</p>
-                    <div class="phone-block">
-                        <img src="assets/Icon.png" alt="Numéro Vert Gratuit" class="img-numero-vert">
-                        <a href="tel:0800000000" class="phone-number">0&nbsp;800&nbsp;000&nbsp;000</a>
-                        <p class="mention">Service &amp; appel gratuits</p>
-                    </div>
-                </div>
+            <div class="final-contact-inner">
+                <h2>Besoin d'une réponse rapide ?</h2>
+                <p>Je suis à votre écoute pour toute question sur l'accompagnement à domicile.</p>
+                <a href="tel:0800000000" class="phone-link">0 800 000 000</a>
+                <p class="mention">Service &amp; appel gratuits</p>
             </div>
         </section>
+
     </main>
 
+    <footer>
+        <p>&copy; 2025 Nom Entreprise · Auxiliaire de vie à Lyon · <a href="#">Mentions légales</a></p>
+    </footer>
+
     <script>
-        function nextStep(stepNumber) {
-            const steps = document.querySelectorAll('.step');
-            steps.forEach(step => step.classList.remove('active'));
-            const nextStep = document.querySelector(`.step[data-step="${stepNumber}"]`);
-            if (nextStep) nextStep.classList.add('active');
-            updateProgress(stepNumber);
+        function nextStep(n) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.querySelector(`.step[data-step="${n}"]`).classList.add('active');
+            document.querySelectorAll('.pstep').forEach((s, i) => {
+                s.classList.toggle('active', i < n);
+            });
+            updateProgress(n);
         }
 
-        function prevStep(stepNumber) {
-            const steps = document.querySelectorAll('.step');
-            steps.forEach(step => step.classList.remove('active'));
-            const prevStep = document.querySelector(`.step[data-step="${stepNumber}"]`);
-            if (prevStep) prevStep.classList.add('active');
-            updateProgress(stepNumber);
+        function prevStep(n) { nextStep(n); }
+
+        function updateProgress(n) {
+            document.getElementById('progress').style.width = (n / 3 * 100) + '%';
         }
 
-        function updateProgress(stepNumber) {
-            const progress = document.getElementById('progress');
-            const percentage = (stepNumber / 3) * 100;
-            progress.style.width = percentage + '%';
-        }
-
-        function selectBesoin(value) {
-            document.getElementById('besoinField').value = value;
+        function selectBesoin(v) {
+            document.getElementById('besoinField').value = v;
             nextStep(2);
         }
 
-        function selectTiming(value) {
-            document.getElementById('timingField').value = value;
+        function selectTiming(v) {
+            document.getElementById('timingField').value = v;
             nextStep(3);
         }
 
-        document.addEventListener('DOMContentLoaded', function() {
-            updateProgress(1);
+        document.addEventListener('DOMContentLoaded', () => updateProgress(1));
+
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('open');
         });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('article, .tarif-card, .section-header').forEach(el => observer.observe(el));
     </script>
 </body>
 </html>
